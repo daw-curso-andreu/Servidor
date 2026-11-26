@@ -1,0 +1,29 @@
+{% extends "base.njk" %}
+
+{% block title %}{{ movie.title }}{% endblock %}
+
+{% block content %}
+  <h1>{{ movie.title }}</h1>
+
+  {% if movie.poster %}
+    <img src="{{ movie.poster }}" alt="Pòster de {{ movie.title }}" width="200">
+  {% endif %}
+
+  <dl>
+    <dt>Any</dt>
+    <dd>{{ movie.year }}</dd>
+    <dt>Director</dt>
+    <dd>{{ movie.director }}</dd>
+    <dt>Duració</dt>
+    <dd>{{ movie.duration }} min</dd>
+    <dt>Gèneres</dt>
+    <dd>{{ movie.genre | join(", ") if movie.genre.length else "Sense indicar" }}</dd>
+    <dt>Puntuació</dt>
+    <dd>{{ movie.rate }}</dd>
+  </dl>
+
+  <p>
+    <a href="/movies/{{ movie._id }}/edit">Editar</a>
+    <a href="/movies">Tornar al llistat</a>
+  </p>
+{% endblock %}

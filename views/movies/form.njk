@@ -1,0 +1,44 @@
+{% extends "base.njk" %}
+
+{% block title %}{% if movie._id %}Editar pel·lícula{% else %}Afegir pel·lícula{% endif %}{% endblock %}
+
+{% block content %}
+  <h1>{% if movie._id %}Editar pel·lícula{% else %}Afegir pel·lícula{% endif %}</h1>
+
+  {% if errors.form %}
+    <p class="error">{{ errors.form }}</p>
+  {% endif %}
+
+  <form action="{{ action }}" method="post">
+    <label for="title">Títol</label>
+    <input id="title" name="title" value="{{ movie.title | default('') }}" required maxlength="200">
+    {% if errors.title %}<span class="error">{{ errors.title }}</span>{% endif %}
+
+    <label for="year">Any</label>
+    <input id="year" name="year" type="number" value="{{ movie.year | default('') }}" required min="1888">
+    {% if errors.year %}<span class="error">{{ errors.year }}</span>{% endif %}
+
+    <label for="director">Director</label>
+    <input id="director" name="director" value="{{ movie.director | default('') }}" required maxlength="100">
+    {% if errors.director %}<span class="error">{{ errors.director }}</span>{% endif %}
+
+    <label for="duration">Duració (minuts)</label>
+    <input id="duration" name="duration" type="number" value="{{ movie.duration | default('') }}" required min="1">
+    {% if errors.duration %}<span class="error">{{ errors.duration }}</span>{% endif %}
+
+    <label for="genre">Gèneres (separats per comes)</label>
+    <input id="genre" name="genre" value="{{ (movie.genre or []) | join(', ') }}" required>
+    {% if errors.genre %}<span class="error">{{ errors.genre }}</span>{% endif %}
+
+    <label for="rate">Puntuació (0 a 10)</label>
+    <input id="rate" name="rate" type="number" step="0.1" min="0" max="10" value="{{ movie.rate | default('') }}">
+    {% if errors.rate %}<span class="error">{{ errors.rate }}</span>{% endif %}
+
+    <label for="poster">Pòster (URL)</label>
+    <input id="poster" name="poster" value="{{ movie.poster | default('') }}" maxlength="500">
+    {% if errors.poster %}<span class="error">{{ errors.poster }}</span>{% endif %}
+
+    <button type="submit">Guardar</button>
+    <a href="/movies">Cancel·lar</a>
+  </form>
+{% endblock %}

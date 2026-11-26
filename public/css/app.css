@@ -1,0 +1,23 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+nav a {
+  margin-right: 1rem;
+}
+
+.inline-form {
+  display: inline;
+}
+
+form label {
+  display: block;
+  margin-top: 0.75rem;
+}
+
+.error {
+  color: #b00020;
+}
